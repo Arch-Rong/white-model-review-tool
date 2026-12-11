@@ -1,35 +1,35 @@
-# React + TypeScript + Vite
+# 白模视频审核
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+逐帧比较原片与白模，按 40×40 px 网格定位差异。页面支持上下合成片和双文件，输出 JSON 报告与带帧号的 PNG 格子图。正式分析使用Node.js、OpenCV.js 和本机 FFmpeg/ffprobe，视频与结果存放在本机的 `.runtime/`。
 
-Currently, two official plugins are available:
+[审核方案](docs/white-model-review-plan.md)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 本地启动
 
-## React Compiler
+准备 Node.js 22.12+、pnpm 和可在终端运行的 FFmpeg/ffprobe。在项目根目录执行：
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+pnpm install
+pnpm dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+页面和审核 API 由 Vite 同时启动，共用本机端口。默认素材和结果均写入本地目录。
+
+打开 Vite 输出的本机地址，选择输入模式、载入视频、核对首帧并开始审核。仓库本机目录含样片时，页面会提供对应的载入按钮。网页分析所有可配对帧，双文件按 PTS 自动配对并计算容差。
+
+需要调整二值阈值、合成片分割线、双文件的白模偏移或裁切时，可展开「高级设置」。裁切坐标相对于各自画面，需圈出与 1920×804 画布比例匹配的有效区域。
+
+网页复核支持告警列表、上一帧/下一帧、开关格子、下载单帧 PNG 和完整 JSON。5% 是格子告警初值，复核员根据原片和白模画面判断对应关系。文件、报告和 PNG 默认保存在 `.runtime/inputs/` 与 `.runtime/jobs/`，需要留存的报告可以直接下载。结束本地服务后，可按需清理这两个目录中的素材和任务产物。
+
+`pnpm build` 生成前端产物。`pnpm preview` 同样会提供本地 Node.js 审核 API。
+
+## 命令行
+
+与页面共用同一条分析链路。在项目根目录执行：
+
+```bash
+pnpm review --mode stacked --stacked src/assets/飞书20261211-104710.mp4
+pnpm review --mode dual --source src/assets/Case230020.mp4 --model src/assets/飞书20261211-104703.mp4
+```
+
+CLI 会输出任务目录。使用 `pnpm review --help` 查看帧范围、步长和配对容差选项。`--defer` 可记录已知的待对齐区间，`--exclude` 可在 1920×804 的分析画布上排除指定区域。

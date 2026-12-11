@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# 分析运行产物与本地大视频
+.runtime/
+analysis/.venv/
+**/__pycache__/
+*.pyc
+src/assets/*.mp4
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

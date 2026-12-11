@@ -1,40 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
-  font-family:
-    "Segoe UI",
-    system-ui,
-    -apple-system,
-    sans-serif;
+  color-scheme: light;
+  font-family: "Instrument Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: #edf2f0;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body,
-#root {
-  margin: 0;
-  min-height: 100%;
-}
-
-body {
-  min-height: 100svh;
-  background: #f5f5f5;
-  color: rgba(0, 0, 0, 0.88);
-}
-
-@media (prefers-color-scheme: dark) {
-  body {
-    background: #141414;
-    color: rgba(255, 255, 255, 0.85);
-  }
-}
+body { margin: 0; min-height: 100svh; }
