@@ -18,6 +18,8 @@ analysis/.venv/
 **/__pycache__/
 *.pyc
 src/assets/*.mp4
+*.zip
+归档.zip
 
 # Editor directories and files
 .vscode/*

@@ -25,6 +25,7 @@ export interface ReviewFrame {
   status: 'REVIEW' | 'CLEAR' | 'NO_VALID_AREA'
   scoredCells: number
   alertCount: number
+  /** 浏览器端为 data URL；无告警时为 null */
   gridImage: string | null
 }
 
